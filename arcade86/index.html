@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARCADE86 — Design System</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    body { padding: 0; overflow-x: hidden; }
+
+    .showcase {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: var(--a86-space-8) var(--a86-space-6);
+    }
+
+    .section { margin-bottom: var(--a86-space-8); }
+
+    .section-title {
+      font-family: var(--a86-font-mono);
+      font-size: var(--a86-text-xs);
+      color: var(--a86-green-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: var(--a86-space-5);
+      padding-bottom: var(--a86-space-3);
+      border-bottom: 1px solid var(--a86-border);
+    }
+
+    .section-title::before { content: '> '; color: var(--a86-amber); }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--a86-space-3);
+      margin-bottom: var(--a86-space-3);
+    }
+
+    .node-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--a86-space-5);
+    }
+
+    .hero {
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--a86-space-4);
+      margin: calc(-1 * var(--a86-space-8)) calc(-1 * var(--a86-space-6)) var(--a86-space-8);
+      padding: var(--a86-space-8) var(--a86-space-6);
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,20,0,0.5) 0%, transparent 70%),
+        var(--a86-bg);
+      border-bottom: 1px solid var(--a86-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* scanline overlay on hero */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.15) 2px,
+        rgba(0,0,0,0.15) 4px
+      );
+      pointer-events: none;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero-prompt {
+      font-family: var(--a86-font-mono);
+      font-size: var(--a86-text-sm);
+      color: var(--a86-amber);
+      letter-spacing: 0.1em;
+    }
+
+    .hero-sub {
+      font-family: var(--a86-font-mono);
+      font-size: var(--a86-text-sm);
+      color: var(--a86-text-muted);
+      max-width: 500px;
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+    }
+
+    .color-row { display: flex; gap: var(--a86-space-4); flex-wrap: wrap; }
+
+    .color-chip {
+      display: flex;
+      flex-direction: column;
+      gap: var(--a86-space-2);
+    }
+
+    .color-swatch {
+      width: 72px;
+      height: 56px;
+      border-radius: var(--a86-radius);
+      border: 1px solid var(--a86-border);
+    }
+
+    .color-val {
+      font-family: var(--a86-font-mono);
+      font-size: 10px;
+      color: var(--a86-text-dim);
+      letter-spacing: 0.08em;
+    }
+
+    .color-name {
+      font-family: var(--a86-font-mono);
+      font-size: var(--a86-text-xs);
+      color: var(--a86-text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .type-row { display: flex; flex-direction: column; gap: var(--a86-space-5); }
+
+    .input-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--a86-space-3);
+      max-width: 440px;
+    }
+
+    .progress-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--a86-space-3);
+      max-width: 440px;
+    }
+  </style>
+</head>
+<body class="a86-bg-terminal">
+
+  <!-- Nav -->
+  <nav class="a86-nav">
+    <div class="a86-nav__prompt">C:\ARCADE86&gt;</div>
+    <ul class="a86-nav__links">
+      <li><a href="#tokens"  class="a86-nav__link">TOKENS</a></li>
+      <li><a href="#nodes"   class="a86-nav__link">NODES</a></li>
+      <li><a href="#buttons" class="a86-nav__link">BUTTONS</a></li>
+      <li><a href="#type"    class="a86-nav__link">TYPE</a></li>
+      <li><a href="#cards"   class="a86-nav__link">CARDS</a></li>
+    </ul>
+    <div class="a86-nav__actions">
+      <span class="a86-badge a86-badge--ok">v1.0</span>
+      <button class="a86-btn a86-btn--ghost a86-btn--sm">GITHUB</button>
+    </div>
+  </nav>
+
+  <div class="showcase">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-prompt">SYSTEM BOOT — ARCADE86 v1.0</div>
+      <div class="a86-display a86-cursor">ARCADE86</div>
+      <p class="hero-sub">Retro terminal design system. Phosphor green + amber on scanline black. Everything glows, nothing smooths.</p>
+      <div class="row" style="justify-content: center">
+        <button class="a86-btn a86-btn--primary">LAUNCH</button>
+        <button class="a86-btn a86-btn--amber">CONFIGURE</button>
+        <button class="a86-btn a86-btn--ghost">EXIT</button>
+      </div>
+    </header>
+
+    <!-- Color Tokens -->
+    <section class="section" id="tokens">
+      <div class="section-title">color tokens</div>
+
+      <div class="color-row">
+        <div class="color-chip">
+          <div class="color-swatch" style="background: var(--a86-green); box-shadow: var(--a86-glow-green)"></div>
+          <div class="color-name">Phosphor</div>
+          <div class="color-val">#00ff41</div>
+        </div>
+        <div class="color-chip">
+          <div class="color-swatch" style="background: var(--a86-green-dim)"></div>
+          <div class="color-name">Green Dim</div>
+          <div class="color-val">#39a845</div>
+        </div>
+        <div class="color-chip">
+          <div class="color-swatch" style="background: var(--a86-amber); box-shadow: var(--a86-glow-amber)"></div>
+          <div class="color-name">Amber</div>
+          <div class="color-val">#ffb000</div>
+        </div>
+        <div class="color-chip">
+          <div class="color-swatch" style="background: var(--a86-cyan)"></div>
+          <div class="color-name">Cyan</div>
+          <div class="color-val">#00e5cc</div>
+        </div>
+        <div class="color-chip">
+          <div class="color-swatch" style="background: var(--a86-red)"></div>
+          <div class="color-name">Alarm</div>
+          <div class="color-val">#ff2244</div>
+        </div>
+        <div class="color-chip">
+          <div class="color-swatch" style="background: var(--a86-bg); border: 1px solid rgba(0,255,65,0.3)"></div>
+          <div class="color-name">BG</div>
+          <div class="color-val">#010701</div>
+        </div>
+        <div class="color-chip">
+          <div class="color-swatch" style="background: var(--a86-surface)"></div>
+          <div class="color-name">Surface</div>
+          <div class="color-val">#050d05</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nodes -->
+    <section class="section" id="nodes">
+      <div class="section-title">nodes</div>
+
+      <div class="node-cluster">
+        <div class="a86-node a86-node--xl">
+          <div class="a86-node__label">DIGITAL<br>RAIN</div>
+          <div class="a86-node__sub">VIS · 01</div>
+        </div>
+        <div class="a86-node a86-node--lg a86-node--amber">
+          <div class="a86-node__label">SPECTRUM</div>
+          <div class="a86-node__sub">AUD · 04</div>
+        </div>
+        <div class="a86-node a86-node--wide">
+          <div class="a86-node__label">HALFTONE GRID</div>
+        </div>
+        <div class="a86-node a86-node--tall a86-node--amber">
+          <div class="a86-node__label">TONE<br>LAB</div>
+        </div>
+        <div class="a86-node a86-node--md">
+          <div class="a86-node__label">GLITCH</div>
+        </div>
+        <div class="a86-node a86-node--sm a86-node--amber">
+          <div class="a86-node__label" style="font-size: 11px">PULSE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="section" id="buttons">
+      <div class="section-title">buttons</div>
+
+      <div class="row">
+        <button class="a86-btn a86-btn--primary">PRIMARY</button>
+        <button class="a86-btn a86-btn--amber">AMBER</button>
+        <button class="a86-btn a86-btn--ghost">GHOST</button>
+        <button class="a86-btn a86-btn--danger">DANGER</button>
+      </div>
+
+      <div class="row">
+        <button class="a86-btn a86-btn--primary a86-btn--sm">SMALL</button>
+        <button class="a86-btn a86-btn--primary">DEFAULT</button>
+        <button class="a86-btn a86-btn--primary a86-btn--lg">LARGE</button>
+      </div>
+
+      <div class="row">
+        <span class="a86-badge a86-badge--ok">OK</span>
+        <span class="a86-badge a86-badge--warn">WARN</span>
+        <span class="a86-badge a86-badge--err">ERR</span>
+        <span class="a86-badge a86-badge--info">INFO</span>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <section class="section">
+      <div class="section-title">tabs</div>
+
+      <div class="a86-tabs">
+        <button class="a86-tab active">ALL</button>
+        <button class="a86-tab">VISUAL</button>
+        <button class="a86-tab">AUDIO</button>
+        <button class="a86-tab">GAMES</button>
+        <button class="a86-tab">DESIGN</button>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="section" id="type">
+      <div class="section-title">typography</div>
+
+      <div class="type-row">
+        <div>
+          <div class="a86-label" style="margin-bottom: 8px; color: var(--a86-text-dim)">Display — VT323</div>
+          <div class="a86-display" style="font-size: var(--a86-text-3xl)">ARCADE86</div>
+        </div>
+        <div>
+          <div class="a86-label" style="margin-bottom: 8px; color: var(--a86-text-dim)">Heading — VT323</div>
+          <div class="a86-heading">RETRO TERMINAL SYSTEM</div>
+        </div>
+        <div>
+          <div class="a86-label" style="margin-bottom: 8px; color: var(--a86-text-dim)">Subheading — Share Tech Mono</div>
+          <div class="a86-subheading">Phosphor green on scanline black.</div>
+        </div>
+        <div>
+          <div class="a86-label" style="margin-bottom: 8px; color: var(--a86-text-dim)">Body — Share Tech Mono</div>
+          <div class="a86-body">A design language for retro terminals, arcade interfaces, and developer tools. Sharp corners. Glowing phosphor. The kind of screen you stayed up all night staring at.</div>
+        </div>
+        <div>
+          <div class="a86-label" style="margin-bottom: 8px; color: var(--a86-text-dim)">Mono / amber</div>
+          <div class="a86-mono a86-amber">$ npm run dev --theme=arcade86</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inputs -->
+    <section class="section">
+      <div class="section-title">inputs</div>
+
+      <div class="input-col">
+        <input class="a86-input" type="text" placeholder="ENTER COMMAND...">
+        <input class="a86-input" type="text" value="> system.init('arcade86')">
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="section">
+      <div class="section-title">progress</div>
+
+      <div class="progress-group">
+        <div>
+          <div class="a86-label" style="margin-bottom: 6px">MEMORY &nbsp;<span class="a86-green">72%</span></div>
+          <div class="a86-progress"><div class="a86-progress__fill" style="width: 72%"></div></div>
+        </div>
+        <div>
+          <div class="a86-label" style="margin-bottom: 6px">CPU LOAD &nbsp;<span class="a86-amber">45%</span></div>
+          <div class="a86-progress a86-progress--amber"><div class="a86-progress__fill" style="width: 45%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="section" id="cards">
+      <div class="section-title">cards</div>
+
+      <div class="a86-grid a86-grid--3">
+        <div class="a86-card">
+          <div class="a86-card__eyebrow">VISUAL</div>
+          <div class="a86-card__title">Digital Rain</div>
+          <div class="a86-card__body">Cascading katakana matrix display. Custom character sets, speed, and color controls.</div>
+        </div>
+        <div class="a86-card">
+          <div class="a86-card__eyebrow">AUDIO</div>
+          <div class="a86-card__title">Spectrum</div>
+          <div class="a86-card__body">Real-time FFT visualizer with amber VU bars and frequency binding.</div>
+        </div>
+        <div class="a86-card">
+          <div class="a86-card__eyebrow">GAME</div>
+          <div class="a86-card__title">Glyph Match</div>
+          <div class="a86-card__body">Pattern recognition arcade game. Match glyphs before the timer hits zero.</div>
+        </div>
+      </div>
+
+      <!-- Terminal block -->
+      <div class="section-title" style="margin-top: var(--a86-space-6)">terminal</div>
+      <div class="a86-terminal">
+<span class="prompt">C:\ARCADE86&gt; </span>import { tokens, components } from './arcade86';<br>
+<span class="comment">// theme loaded successfully</span><br>
+<span class="prompt">C:\ARCADE86&gt; </span>document.body.className = '<span class="string">a86-bg-terminal</span>';<br>
+<span class="comment">// scanlines applied</span><br>
+<span class="prompt">C:\ARCADE86&gt; </span>_
+      </div>
+    </section>
+
+    <!-- Surfaces -->
+    <section class="section">
+      <div class="section-title">surfaces</div>
+
+      <div class="a86-grid a86-grid--3">
+        <div class="a86-surface" style="padding: var(--a86-space-5)">
+          <div class="a86-label" style="margin-bottom: var(--a86-space-2)">SURFACE</div>
+          <div class="a86-body">Base layer. #050d05</div>
+        </div>
+        <div class="a86-surface-raised" style="padding: var(--a86-space-5)">
+          <div class="a86-label" style="margin-bottom: var(--a86-space-2)">RAISED</div>
+          <div class="a86-body">Elevated panel. #091209</div>
+        </div>
+        <div class="a86-screen" style="min-height: 100px">
+          <div class="a86-label" style="margin-bottom: var(--a86-space-2)">SCREEN</div>
+          <div class="a86-body">CRT bezel with scanlines.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

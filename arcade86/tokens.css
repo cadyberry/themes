@@ -1,0 +1,95 @@
+/* ================================================================
+   ARCADE86 — Design Tokens
+   Retro terminal. Phosphor green + amber on scanline black.
+   ================================================================ */
+
+:root {
+  /* Background */
+  --a86-bg:             #010701;
+  --a86-surface:        #050d05;
+  --a86-surface-raised: #091209;
+  --a86-surface-float:  #0e190e;
+
+  /* CRT overlay color */
+  --a86-scanline:       rgba(0,0,0,0.18);
+  --a86-screen-tint:    rgba(0,30,0,0.12);
+
+  /* Border */
+  --a86-border:         rgba(0,255,65,0.12);
+  --a86-border-bright:  rgba(0,255,65,0.32);
+  --a86-border-amber:   rgba(255,176,0,0.28);
+
+  /* Text */
+  --a86-text:           #c8ffcc;
+  --a86-text-muted:     rgba(200,255,204,0.55);
+  --a86-text-dim:       rgba(200,255,204,0.28);
+
+  /* Phosphor accents */
+  --a86-green:          #00ff41;
+  --a86-green-dim:      #39a845;
+  --a86-green-glow:     rgba(0,255,65,0.5);
+  --a86-amber:          #ffb000;
+  --a86-amber-glow:     rgba(255,176,0,0.45);
+  --a86-red:            #ff2244;
+  --a86-red-glow:       rgba(255,34,68,0.4);
+  --a86-cyan:           #00e5cc;
+  --a86-cyan-glow:      rgba(0,229,204,0.35);
+
+  /* Status */
+  --a86-ok:             #00ff41;
+  --a86-warn:           #ffb000;
+  --a86-err:            #ff2244;
+  --a86-info:           #00e5cc;
+
+  /* Typography */
+  --a86-font-mono:      'Share Tech Mono', 'JetBrains Mono', 'Courier New', monospace;
+  --a86-font-display:   'VT323', 'Share Tech Mono', monospace;
+  --a86-font-ui:        'Share Tech Mono', monospace;
+
+  /* Scale */
+  --a86-text-xs:   0.7rem;
+  --a86-text-sm:   0.875rem;
+  --a86-text-base: 1rem;
+  --a86-text-lg:   1.25rem;
+  --a86-text-xl:   1.6rem;
+  --a86-text-2xl:  2.2rem;
+  --a86-text-3xl:  3.5rem;
+  --a86-text-4xl:  5.5rem;
+
+  /* Spacing */
+  --a86-space-1: 4px;
+  --a86-space-2: 8px;
+  --a86-space-3: 12px;
+  --a86-space-4: 16px;
+  --a86-space-5: 24px;
+  --a86-space-6: 32px;
+  --a86-space-7: 48px;
+  --a86-space-8: 64px;
+
+  /* Radius — terminals are sharp */
+  --a86-radius-none: 0px;
+  --a86-radius-sm:   2px;
+  --a86-radius:      4px;
+  --a86-radius-lg:   6px;
+  --a86-radius-node: 6px;
+
+  /* Glows */
+  --a86-glow-green: 0 0 8px var(--a86-green-glow), 0 0 24px rgba(0,255,65,0.25), 0 0 60px rgba(0,255,65,0.08);
+  --a86-glow-amber: 0 0 8px var(--a86-amber-glow), 0 0 24px rgba(255,176,0,0.2),  0 0 60px rgba(255,176,0,0.06);
+  --a86-shadow:
+    0 4px 16px rgba(0,0,0,0.9),
+    0 16px 40px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(0,255,65,0.06);
+
+  /* Motion */
+  --a86-ease:       steps(1);
+  --a86-ease-smooth: cubic-bezier(0.2, 0, 0.0, 1);
+  --a86-duration:   0.08s;
+
+  /* Z-index */
+  --a86-z-base:    1;
+  --a86-z-raised:  10;
+  --a86-z-float:   100;
+  --a86-z-overlay: 1000;
+  --a86-z-modal:   9999;
+}

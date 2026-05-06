@@ -1,0 +1,110 @@
+/* ================================================================
+   PELAGIC — Design Tokens
+   Bioluminescent deep ocean. Teal + indigo on abyssal navy.
+   ================================================================ */
+
+:root {
+  /* Background — deep water layers */
+  --pg-bg:             #020b14;
+  --pg-surface:        #051525;
+  --pg-surface-raised: #082036;
+  --pg-surface-float:  #0d2a44;
+
+  /* Border */
+  --pg-border:         rgba(0,200,180,0.1);
+  --pg-border-bright:  rgba(0,200,180,0.28);
+  --pg-border-wave:    rgba(100,210,255,0.18);
+
+  /* Text */
+  --pg-text:           #d4f0f7;
+  --pg-text-muted:     rgba(212,240,247,0.52);
+  --pg-text-dim:       rgba(212,240,247,0.26);
+
+  /* Bioluminescent accents */
+  --pg-teal:           #00c8b4;
+  --pg-teal-light:     #2de8d0;
+  --pg-teal-glow:      rgba(0,200,180,0.5);
+  --pg-blue:           #64d2ff;
+  --pg-blue-glow:      rgba(100,210,255,0.4);
+  --pg-indigo:         #6366f1;
+  --pg-indigo-glow:    rgba(99,102,241,0.4);
+  --pg-biolume:        #00ffe0;
+  --pg-biolume-glow:   rgba(0,255,224,0.55);
+  --pg-deep:           #0a1628;
+  --pg-coral:          #ff6b9d;
+  --pg-coral-glow:     rgba(255,107,157,0.4);
+  --pg-gold:           #ffd166;
+
+  /* Status */
+  --pg-success:        #00e8a2;
+  --pg-warning:        #ffd166;
+  --pg-danger:         #ff6b9d;
+
+  /* Typography */
+  --pg-font-body:      'DM Sans', 'Inter', sans-serif;
+  --pg-font-mono:      'JetBrains Mono', monospace;
+  --pg-font-display:   'DM Serif Display', 'Georgia', serif;
+
+  /* Scale */
+  --pg-text-xs:   0.7rem;
+  --pg-text-sm:   0.875rem;
+  --pg-text-base: 1rem;
+  --pg-text-lg:   1.2rem;
+  --pg-text-xl:   1.55rem;
+  --pg-text-2xl:  2.1rem;
+  --pg-text-3xl:  3.2rem;
+  --pg-text-4xl:  5rem;
+
+  /* Spacing */
+  --pg-space-1: 4px;
+  --pg-space-2: 8px;
+  --pg-space-3: 12px;
+  --pg-space-4: 16px;
+  --pg-space-5: 24px;
+  --pg-space-6: 32px;
+  --pg-space-7: 48px;
+  --pg-space-8: 64px;
+
+  /* Radius — organic and flowing */
+  --pg-radius-sm:   6px;
+  --pg-radius:      12px;
+  --pg-radius-lg:   20px;
+  --pg-radius-xl:   32px;
+  --pg-radius-pill: 999px;
+  --pg-radius-node: 50%;
+  --pg-radius-blob: 60% 40% 55% 45% / 45% 55% 40% 60%;
+
+  /* Glows */
+  --pg-glow-teal:
+    0 0 20px var(--pg-teal-glow),
+    0 0 50px rgba(0,200,180,0.2),
+    0 0 100px rgba(0,200,180,0.08);
+  --pg-glow-blue:
+    0 0 20px var(--pg-blue-glow),
+    0 0 50px rgba(100,210,255,0.15);
+  --pg-glow-biolume:
+    0 0 16px var(--pg-biolume-glow),
+    0 0 40px rgba(0,255,224,0.3),
+    0 0 80px rgba(0,255,224,0.1);
+  --pg-shadow:
+    0 4px 24px rgba(0,0,0,0.8),
+    0 16px 48px rgba(0,0,0,0.6),
+    0 48px 96px rgba(0,0,0,0.4);
+  --pg-shadow-node:
+    0 8px 32px rgba(0,0,0,0.9),
+    0 24px 64px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(0,200,180,0.08),
+    inset -4px -8px 24px rgba(0,0,0,0.5);
+
+  /* Motion — slow and fluid like water */
+  --pg-ease:       cubic-bezier(0.16, 1, 0.3, 1);
+  --pg-ease-wave:  cubic-bezier(0.45, 0, 0.15, 1);
+  --pg-duration:   0.36s;
+
+  /* Z-index */
+  --pg-z-base:    1;
+  --pg-z-raised:  10;
+  --pg-z-float:   100;
+  --pg-z-overlay: 1000;
+  --pg-z-modal:   9999;
+}

@@ -1,0 +1,93 @@
+/* ================================================================
+   VOIDCORE — Design Tokens
+   Deep space. Electric violet + cyan on absolute black.
+   ================================================================ */
+
+:root {
+  /* Background */
+  --vc-bg:             #000000;
+  --vc-surface:        #0a0a10;
+  --vc-surface-raised: #111119;
+  --vc-surface-float:  #18181f;
+
+  /* Border */
+  --vc-border:         rgba(255,255,255,0.07);
+  --vc-border-bright:  rgba(255,255,255,0.18);
+
+  /* Text */
+  --vc-text:           #f0eeff;
+  --vc-text-muted:     rgba(240,238,255,0.42);
+  --vc-text-dim:       rgba(240,238,255,0.22);
+
+  /* Accents */
+  --vc-violet:         #7B2FBE;
+  --vc-violet-light:   #a855f7;
+  --vc-violet-glow:    rgba(123,47,190,0.45);
+  --vc-cyan:           #00D4FF;
+  --vc-cyan-glow:      rgba(0,212,255,0.35);
+  --vc-pink:           #E040FB;
+  --vc-pink-glow:      rgba(224,64,251,0.35);
+
+  /* Status */
+  --vc-success:        #00ffaa;
+  --vc-warning:        #ffb700;
+  --vc-danger:         #ff3366;
+
+  /* Typography */
+  --vc-font-body:      'Space Grotesk', 'Inter', sans-serif;
+  --vc-font-mono:      'JetBrains Mono', 'Fira Code', monospace;
+  --vc-font-display:   'Space Grotesk', sans-serif;
+
+  /* Scale */
+  --vc-text-xs:   0.7rem;
+  --vc-text-sm:   0.825rem;
+  --vc-text-base: 1rem;
+  --vc-text-lg:   1.2rem;
+  --vc-text-xl:   1.5rem;
+  --vc-text-2xl:  2rem;
+  --vc-text-3xl:  3rem;
+  --vc-text-4xl:  4.5rem;
+
+  /* Spacing */
+  --vc-space-1: 4px;
+  --vc-space-2: 8px;
+  --vc-space-3: 12px;
+  --vc-space-4: 16px;
+  --vc-space-5: 24px;
+  --vc-space-6: 32px;
+  --vc-space-7: 48px;
+  --vc-space-8: 64px;
+
+  /* Radius */
+  --vc-radius-sm:   4px;
+  --vc-radius:      8px;
+  --vc-radius-lg:   14px;
+  --vc-radius-xl:   24px;
+  --vc-radius-pill: 999px;
+  --vc-radius-node: 50%;
+
+  /* Shadows / Glow */
+  --vc-glow-violet: 0 0 24px var(--vc-violet-glow), 0 0 60px rgba(123,47,190,0.18);
+  --vc-glow-cyan:   0 0 24px var(--vc-cyan-glow),   0 0 60px rgba(0,212,255,0.14);
+  --vc-shadow-float:
+    0 4px 16px rgba(0,0,0,0.8),
+    0 16px 48px rgba(0,0,0,0.6),
+    0 48px 96px rgba(0,0,0,0.4);
+  --vc-shadow-node:
+    0 8px 24px rgba(0,0,0,0.9),
+    0 24px 60px rgba(0,0,0,0.7),
+    inset -8px -10px 24px rgba(0,0,0,0.6),
+    inset 4px 5px 14px rgba(255,255,255,0.05);
+
+  /* Motion */
+  --vc-ease:       cubic-bezier(0.2, 0.9, 0.3, 1);
+  --vc-ease-fast:  cubic-bezier(0.4, 0, 0.2, 1);
+  --vc-duration:   0.22s;
+
+  /* Z-index */
+  --vc-z-base:    1;
+  --vc-z-raised:  10;
+  --vc-z-float:   100;
+  --vc-z-overlay: 1000;
+  --vc-z-modal:   9999;
+}
