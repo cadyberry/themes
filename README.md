@@ -1,8 +1,12 @@
 # themes
 
-Three reusable design systems, each self-contained in pure CSS. No build step. No dependencies. Drop two files into any project and go.
+Design systems and standalone themes. Each folder is a self-contained HTML/CSS project.
 
-## Systems
+---
+
+## Design Systems
+
+Pure CSS — no build step, no dependencies. Drop two files into any project and go.
 
 ### VOIDCORE
 Deep space. Electric violet × cyan on absolute black.
@@ -20,51 +24,18 @@ Retro terminal. Phosphor green + amber on scanline black.
 
 ### PELAGIC
 Bioluminescent deep ocean. Teal × indigo on abyssal navy.
-- Organic blob nodes that morph border-radius on hover
+- Organic blob nodes that morph on hover
 - Floating particle animation in background
 - DM Serif Display italic headings
 - Gradient wave dividers, pill-shaped tabs
 
----
-
-## Usage
-
+**Usage:**
 ```html
-<!-- in any project -->
 <link rel="stylesheet" href="path/to/voidcore/tokens.css">
 <link rel="stylesheet" href="path/to/voidcore/components.css">
 ```
 
-```html
-<!-- then use classes -->
-<div class="vc-node vc-node--lg vc-node--violet">
-  <span class="vc-node__label">Paint</span>
-</div>
-<button class="vc-btn vc-btn--primary">Launch</button>
-```
-
-Each theme has an `index.html` that is a full interactive showcase — open it in a browser to preview everything.
-
-## File structure
-
-```
-themes/
-├── voidcore/
-│   ├── tokens.css       — all CSS custom properties
-│   ├── components.css   — all component classes
-│   └── index.html       — live showcase
-├── arcade86/
-│   ├── tokens.css
-│   ├── components.css
-│   └── index.html
-├── pelagic/
-│   ├── tokens.css
-│   ├── components.css
-│   └── index.html
-└── README.md
-```
-
-## Prefixes
+Prefixes prevent collision — load multiple themes in one page.
 
 | Theme    | Prefix  |
 |----------|---------|
@@ -72,8 +43,17 @@ themes/
 | ARCADE86 | `a86-`  |
 | PELAGIC  | `pg-`   |
 
-Prefixes prevent collision — you can load multiple themes in one page.
+---
+
+## Standalone Themes
+
+| Theme | Preview | Description |
+|---|---|---|
+| `pink-white` | [Preview ↗](https://cadyberry.github.io/themes/pink-white/) | Soft pink & white creative studio homepage |
+| `voidcore` | [Preview ↗](https://cadyberry.github.io/themes/voidcore/) | Deep space design system showcase |
+| `arcade86` | [Preview ↗](https://cadyberry.github.io/themes/arcade86/) | Retro terminal design system showcase |
+| `pelagic` | [Preview ↗](https://cadyberry.github.io/themes/pelagic/) | Bioluminescent ocean design system showcase |
 
 ---
 
-Inspired by [spacescape](https://github.com/acadiaberry/spacescape).
+Inspired by [spacescape](https://github.com/cadyberry/spacescape).
